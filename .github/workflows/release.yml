@@ -28,7 +28,7 @@ permissions: {}
 jobs:
   release-please:
     name: Release pull request
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write # to tag versions and create releases
       pull-requests: write # to open and update the release pull request
@@ -50,7 +50,7 @@ jobs:
     name: Publish Docker image
     needs: release-please
     if: needs.release-please.outputs.created == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write # to push to ghcr.io
@@ -106,7 +106,7 @@ jobs:
     # Only after the image is published: the compose.yaml of the latest release must never point
     # at an image that doesn't exist yet.
     needs: [release-please, image]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write # to add files to the release
     steps:
