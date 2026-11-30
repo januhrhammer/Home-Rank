@@ -8,7 +8,7 @@
 # dependencies when only the code changes.
 
 # ---------------------------------------------------------------- 1: build the frontend
-FROM node:24-slim AS frontend
+FROM node:26-slim AS frontend
 WORKDIR /app/frontend
 # pnpm comes through corepack, in the version package.json asks for.
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
